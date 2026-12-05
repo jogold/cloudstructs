@@ -64,7 +64,7 @@
      "S3Bucket": {
       "Fn::Sub": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}"
      },
-     "S3Key": "029da60d952d36dcc272ea0972f63939c35656d40c4e84b1a0b150d13ad03ebd.zip"
+     "S3Key": "da7e02c1c9774b2ae80103b7586750cb48a084597325ab77eb85a6452f4c0a0c.zip"
     },
     "Description": "src/ssl-server-test/analyze.lambda.ts",
     "DurableConfig": {
