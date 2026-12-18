@@ -19,7 +19,7 @@ export class MyStack extends Stack {
 
     new EmailReceiver(this, 'EmailReceiver', {
       recipients: ['support@cloudstructs.com'], // Process emails sent to this address
-      sourceWhitelist: '@amazon.com$', // Reject emails that are not from @amazon.com
+      sourceWhitelist: '@amazon.com$', // Reject emails whose From is not @amazon.com or that fail DMARC
       function: myFn,
       receiptRuleSet: myRuleSet,
     });

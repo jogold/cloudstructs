@@ -2384,7 +2384,7 @@ const emailReceiverProps: EmailReceiverProps = { ... }
 | <code><a href="#cloudstructs.EmailReceiverProps.property.enabled">enabled</a></code> | <code>boolean</code> | Whether the receiver is active. |
 | <code><a href="#cloudstructs.EmailReceiverProps.property.expiration">expiration</a></code> | <code>aws-cdk-lib.Duration</code> | The expiration for emails stored in the S3 bucket. |
 | <code><a href="#cloudstructs.EmailReceiverProps.property.function">function</a></code> | <code>aws-cdk-lib.aws_lambda.IFunction</code> | A Lambda function to invoke after the message is saved to S3. |
-| <code><a href="#cloudstructs.EmailReceiverProps.property.sourceWhitelist">sourceWhitelist</a></code> | <code>string</code> | A regular expression to whitelist source email addresses. |
+| <code><a href="#cloudstructs.EmailReceiverProps.property.sourceWhitelist">sourceWhitelist</a></code> | <code>string</code> | A regular expression to whitelist sender email addresses. |
 
 ---
 
@@ -2473,9 +2473,13 @@ public readonly sourceWhitelist: string;
 ```
 
 - *Type:* string
-- *Default:* no whitelisting of source email addresses
+- *Default:* no whitelisting of sender email addresses
 
-A regular expression to whitelist source email addresses.
+A regular expression to whitelist sender email addresses.
+
+It is matched against the addresses of the From header. Messages
+that do not pass DMARC are rejected, so that the From domain cannot be
+spoofed.
 
 ---
 

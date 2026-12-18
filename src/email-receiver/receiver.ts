@@ -30,9 +30,13 @@ export interface EmailReceiverProps {
   readonly function?: lambda.IFunction;
 
   /**
-   * A regular expression to whitelist source email addresses
+   * A regular expression to whitelist sender email addresses
    *
-   * @default - no whitelisting of source email addresses
+   * It is matched against the addresses of the From header. Messages
+   * that do not pass DMARC are rejected, so that the From domain cannot be
+   * spoofed.
+   *
+   * @default - no whitelisting of sender email addresses
    */
   readonly sourceWhitelist?: string;
 
