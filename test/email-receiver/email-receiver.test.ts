@@ -18,7 +18,7 @@ test('EmailReceiver', () => {
   const ruleSet = ses.ReceiptRuleSet.fromReceiptRuleSetName(stack, 'RuleSet', 'rule-set');
   new EmailReceiver(stack, 'EmailReceiver', {
     recipients: ['support@cloudstructs.com'],
-    sourceWhitelist: '@amazon.com$',
+    fromAllowlist: '@amazon.com$',
     function: fn,
     receiptRuleSet: ruleSet,
   });

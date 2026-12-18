@@ -2383,8 +2383,8 @@ const emailReceiverProps: EmailReceiverProps = { ... }
 | <code><a href="#cloudstructs.EmailReceiverProps.property.afterRule">afterRule</a></code> | <code>aws-cdk-lib.aws_ses.IReceiptRule</code> | An existing rule after which the new rule will be placed in the rule set. |
 | <code><a href="#cloudstructs.EmailReceiverProps.property.enabled">enabled</a></code> | <code>boolean</code> | Whether the receiver is active. |
 | <code><a href="#cloudstructs.EmailReceiverProps.property.expiration">expiration</a></code> | <code>aws-cdk-lib.Duration</code> | The expiration for emails stored in the S3 bucket. |
+| <code><a href="#cloudstructs.EmailReceiverProps.property.fromAllowlist">fromAllowlist</a></code> | <code>string</code> | A regular expression that the addresses of the From header must match. |
 | <code><a href="#cloudstructs.EmailReceiverProps.property.function">function</a></code> | <code>aws-cdk-lib.aws_lambda.IFunction</code> | A Lambda function to invoke after the message is saved to S3. |
-| <code><a href="#cloudstructs.EmailReceiverProps.property.sourceWhitelist">sourceWhitelist</a></code> | <code>string</code> | A regular expression to whitelist source email addresses. |
 
 ---
 
@@ -2451,6 +2451,22 @@ The expiration for emails stored in the S3 bucket.
 
 ---
 
+##### `fromAllowlist`<sup>Optional</sup> <a name="fromAllowlist" id="cloudstructs.EmailReceiverProps.property.fromAllowlist"></a>
+
+```typescript
+public readonly fromAllowlist: string;
+```
+
+- *Type:* string
+- *Default:* messages from any sender are accepted
+
+A regular expression that the addresses of the From header must match.
+
+Messages that do not pass DMARC are rejected, so that the From domain
+cannot be spoofed.
+
+---
+
 ##### `function`<sup>Optional</sup> <a name="function" id="cloudstructs.EmailReceiverProps.property.function"></a>
 
 ```typescript
@@ -2463,19 +2479,6 @@ A Lambda function to invoke after the message is saved to S3.
 
 The Lambda
 function will be invoked with a SESMessage as event.
-
----
-
-##### `sourceWhitelist`<sup>Optional</sup> <a name="sourceWhitelist" id="cloudstructs.EmailReceiverProps.property.sourceWhitelist"></a>
-
-```typescript
-public readonly sourceWhitelist: string;
-```
-
-- *Type:* string
-- *Default:* no whitelisting of source email addresses
-
-A regular expression to whitelist source email addresses.
 
 ---
 
