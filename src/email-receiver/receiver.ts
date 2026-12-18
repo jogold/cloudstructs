@@ -30,15 +30,14 @@ export interface EmailReceiverProps {
   readonly function?: lambda.IFunction;
 
   /**
-   * A regular expression to whitelist sender email addresses
+   * A regular expression that the addresses of the From header must match
    *
-   * It is matched against the addresses of the From header. Messages
-   * that do not pass DMARC are rejected, so that the From domain cannot be
-   * spoofed.
+   * Messages that do not pass DMARC are rejected, so that the From domain
+   * cannot be spoofed.
    *
-   * @default - no whitelisting of sender email addresses
+   * @default - messages from any sender are accepted
    */
-  readonly sourceWhitelist?: string;
+  readonly fromAllowlist?: string;
 
   /**
    * An existing rule after which the new rule will be placed in the rule set.
@@ -99,10 +98,10 @@ export class EmailReceiver extends Construct {
     this.topic = new sns.Topic(this, 'Topic');
 
     // Actions
-    if (props.sourceWhitelist) {
+    if (props.fromAllowlist) {
       const whitelistHandler = new WhitelistFunction(this, 'whitelist', {
         environment: {
-          SOURCE_WHITELIST: props.sourceWhitelist,
+          FROM_ALLOWLIST: props.fromAllowlist,
         },
         logGroup: new logs.LogGroup(this, 'whitelistLogGroup', {
           retention: logs.RetentionDays.ONE_MONTH,

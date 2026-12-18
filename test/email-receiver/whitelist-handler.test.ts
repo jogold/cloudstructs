@@ -68,8 +68,8 @@ function withMail(
   };
 }
 
-test('stops messages whose From does not satisfy the whitelist', async () => {
-  process.env.SOURCE_WHITELIST = '@constructs.com$';
+test('stops messages whose From does not match the allowlist', async () => {
+  process.env.FROM_ALLOWLIST = '@constructs.com$';
 
   const response = await handler(withMail({
     source: 'hello@constructs.com',
@@ -79,8 +79,8 @@ test('stops messages whose From does not satisfy the whitelist', async () => {
   expect(response).toEqual({ disposition: 'STOP_RULE' });
 });
 
-test('processes messages whose From satisfies the whitelist', async () => {
-  process.env.SOURCE_WHITELIST = '@constructs.com$';
+test('processes messages whose From matches the allowlist', async () => {
+  process.env.FROM_ALLOWLIST = '@constructs.com$';
 
   const response = await handler(withMail({
     commonHeaders: { ...sesEvent.Records[0].ses.mail.commonHeaders, from: ['"Hello" <hello@constructs.com>'] },
@@ -90,7 +90,7 @@ test('processes messages whose From satisfies the whitelist', async () => {
 });
 
 test('stops messages that do not pass DMARC', async () => {
-  process.env.SOURCE_WHITELIST = '@constructs.com$';
+  process.env.FROM_ALLOWLIST = '@constructs.com$';
 
   const response = await handler(withMail(
     { commonHeaders: { ...sesEvent.Records[0].ses.mail.commonHeaders, from: ['hello@constructs.com'] } },
@@ -100,8 +100,8 @@ test('stops messages that do not pass DMARC', async () => {
   expect(response).toEqual({ disposition: 'STOP_RULE' });
 });
 
-test('stops messages when SOURCE_WHITELIST is not defined', async () => {
-  delete process.env.SOURCE_WHITELIST;
+test('stops messages when FROM_ALLOWLIST is not defined', async () => {
+  delete process.env.FROM_ALLOWLIST;
 
   const response = await handler(sesEvent);
 

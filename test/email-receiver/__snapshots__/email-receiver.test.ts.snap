@@ -132,13 +132,13 @@ exports[`EmailReceiver 1`] = `
           "S3Bucket": {
             "Fn::Sub": "cdk-hnb659fds-assets-\${AWS::AccountId}-\${AWS::Region}",
           },
-          "S3Key": "99c7a830fc8f8d29441c36ef5335be9fee72aa50f3e4295a507f252119c2d4ea.zip",
+          "S3Key": "20287f47360b0bfae1740cffb19b01fef65f7148772d069a49022ebddae4e16d.zip",
         },
         "Description": "src/email-receiver/whitelist.lambda.ts",
         "Environment": {
           "Variables": {
             "AWS_NODEJS_CONNECTION_REUSE_ENABLED": "1",
-            "SOURCE_WHITELIST": "@amazon.com$",
+            "FROM_ALLOWLIST": "@amazon.com$",
           },
         },
         "Handler": "index.handler",
