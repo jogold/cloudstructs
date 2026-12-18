@@ -4,6 +4,8 @@
 
 ### CodeCommitMirror <a name="CodeCommitMirror" id="cloudstructs.CodeCommitMirror"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable
+
 Mirror a repository to AWS CodeCommit on schedule.
 
 #### Initializers <a name="Initializers" id="cloudstructs.CodeCommitMirror.Initializer"></a>
@@ -140,6 +142,8 @@ The tree node.
 
 
 ### DmarcReporter <a name="DmarcReporter" id="cloudstructs.DmarcReporter"></a>
+
+- *Implements:* constructs.IConstruct, constructs.IDependable
 
 Creates a DMARC record in Route 53 and invokes a Lambda function to process incoming reports.
 
@@ -278,6 +282,8 @@ The tree node.
 
 ### EcsServiceRoller <a name="EcsServiceRoller" id="cloudstructs.EcsServiceRoller"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable
+
 Roll your ECS service tasks on schedule or with a rule.
 
 #### Initializers <a name="Initializers" id="cloudstructs.EcsServiceRoller.Initializer"></a>
@@ -414,6 +420,8 @@ The tree node.
 
 
 ### EmailReceiver <a name="EmailReceiver" id="cloudstructs.EmailReceiver"></a>
+
+- *Implements:* constructs.IConstruct, constructs.IDependable
 
 Receive emails through SES, save them to S3 and invokes a Lambda function.
 
@@ -578,6 +586,8 @@ The SNS topic that is notified when emails are delivered to S3.
 
 ### SamlIdentityProvider <a name="SamlIdentityProvider" id="cloudstructs.SamlIdentityProvider"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable
+
 Create a SAML identity provider.
 
 #### Initializers <a name="Initializers" id="cloudstructs.SamlIdentityProvider.Initializer"></a>
@@ -731,6 +741,8 @@ The ARN of the SAML identity provider.
 
 
 ### SlackApp <a name="SlackApp" id="cloudstructs.SlackApp"></a>
+
+- *Implements:* constructs.IConstruct, constructs.IDependable
 
 A Slack application deployed with a manifest.
 
@@ -959,6 +971,8 @@ A dynamic reference to the verification token of the app.
 
 ### SlackEvents <a name="SlackEvents" id="cloudstructs.SlackEvents"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable
+
 Send Slack events to Amazon EventBridge.
 
 #### Initializers <a name="Initializers" id="cloudstructs.SlackEvents.Initializer"></a>
@@ -1109,6 +1123,8 @@ The custom event bus where Slack events are sent.
 
 ### SlackTextract <a name="SlackTextract" id="cloudstructs.SlackTextract"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable
+
 Extract text from images posted to Slack using Amazon Textract.
 
 #### Initializers <a name="Initializers" id="cloudstructs.SlackTextract.Initializer"></a>
@@ -1245,6 +1261,8 @@ The tree node.
 
 
 ### SslServerTest <a name="SslServerTest" id="cloudstructs.SslServerTest"></a>
+
+- *Implements:* constructs.IConstruct, constructs.IDependable
 
 Perform SSL server test for a hostname.
 
@@ -1396,6 +1414,8 @@ The topic to which the SSL test results are sent when the grade is below the min
 
 ### StateMachineCustomResourceProvider <a name="StateMachineCustomResourceProvider" id="cloudstructs.StateMachineCustomResourceProvider"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable
+
 A state machine custom resource provider.
 
 #### Initializers <a name="Initializers" id="cloudstructs.StateMachineCustomResourceProvider.Initializer"></a>
@@ -1545,6 +1565,8 @@ The service token.
 
 
 ### StaticWebsite <a name="StaticWebsite" id="cloudstructs.StaticWebsite"></a>
+
+- *Implements:* constructs.IConstruct, constructs.IDependable
 
 A CloudFront static website hosted on S3.
 
@@ -1722,6 +1744,8 @@ The CloudFront distribution of this static website.
 
 ### ToolkitCleaner <a name="ToolkitCleaner" id="cloudstructs.ToolkitCleaner"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable
+
 Clean unused S3 and ECR assets from your CDK Toolkit.
 
 #### Initializers <a name="Initializers" id="cloudstructs.ToolkitCleaner.Initializer"></a>
@@ -1858,6 +1882,8 @@ The tree node.
 
 
 ### UrlShortener <a name="UrlShortener" id="cloudstructs.UrlShortener"></a>
+
+- *Implements:* constructs.IConstruct, constructs.IDependable
 
 URL shortener.
 
@@ -4406,6 +4432,8 @@ Roll schedule.
 
 
 ### SamlFederatedPrincipal <a name="SamlFederatedPrincipal" id="cloudstructs.SamlFederatedPrincipal"></a>
+
+- *Implements:* aws-cdk-lib.aws_iam.IAssumeRolePrincipal, aws-cdk-lib.aws_iam.IGrantable, aws-cdk-lib.aws_iam.IPrincipal, aws-cdk-lib.aws_iam.IComparablePrincipal
 
 Principal entity that represents a SAML federated identity provider.
 
