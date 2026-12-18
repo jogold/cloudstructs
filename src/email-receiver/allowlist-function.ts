@@ -4,22 +4,22 @@ import * as lambda from 'aws-cdk-lib/aws-lambda';
 import { Construct } from 'constructs';
 
 /**
- * Props for WhitelistFunction
+ * Props for AllowlistFunction
  */
-export interface WhitelistFunctionProps extends lambda.FunctionOptions {
+export interface AllowlistFunctionProps extends lambda.FunctionOptions {
 }
 
 /**
- * An AWS Lambda function which executes src/email-receiver/whitelist.
+ * An AWS Lambda function which executes src/email-receiver/allowlist.
  */
-export class WhitelistFunction extends lambda.Function {
-  constructor(scope: Construct, id: string, props?: WhitelistFunctionProps) {
+export class AllowlistFunction extends lambda.Function {
+  constructor(scope: Construct, id: string, props?: AllowlistFunctionProps) {
     super(scope, id, {
-      description: 'src/email-receiver/whitelist.lambda.ts',
+      description: 'src/email-receiver/allowlist.lambda.ts',
       ...props,
       runtime: new lambda.Runtime('nodejs26.x', lambda.RuntimeFamily.NODEJS, { supportsInlineCode: true }),
       handler: 'index.handler',
-      code: lambda.Code.fromAsset(path.join(__dirname, '../../assets/email-receiver/whitelist.lambda')),
+      code: lambda.Code.fromAsset(path.join(__dirname, '../../assets/email-receiver/allowlist.lambda')),
     });
     this.addEnvironment('AWS_NODEJS_CONNECTION_REUSE_ENABLED', '1', { removeInEdge: true });
   }

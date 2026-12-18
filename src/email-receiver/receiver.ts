@@ -7,7 +7,7 @@ import * as actions from 'aws-cdk-lib/aws-ses-actions';
 import * as sns from 'aws-cdk-lib/aws-sns';
 import * as subscriptions from 'aws-cdk-lib/aws-sns-subscriptions';
 import { Construct } from 'constructs';
-import { WhitelistFunction } from './whitelist-function';
+import { AllowlistFunction } from './allowlist-function';
 
 /**
  * Properties for an EmailReceiver
@@ -30,11 +30,14 @@ export interface EmailReceiverProps {
   readonly function?: lambda.IFunction;
 
   /**
-   * A regular expression to whitelist source email addresses
+   * A regular expression that the addresses of the From header must match
    *
-   * @default - no whitelisting of source email addresses
+   * Messages that do not pass DMARC are rejected, so that the From domain
+   * cannot be spoofed.
+   *
+   * @default - messages from any sender are accepted
    */
-  readonly sourceWhitelist?: string;
+  readonly fromAllowlist?: string;
 
   /**
    * An existing rule after which the new rule will be placed in the rule set.
@@ -95,18 +98,18 @@ export class EmailReceiver extends Construct {
     this.topic = new sns.Topic(this, 'Topic');
 
     // Actions
-    if (props.sourceWhitelist) {
-      const whitelistHandler = new WhitelistFunction(this, 'whitelist', {
+    if (props.fromAllowlist) {
+      const allowlistHandler = new AllowlistFunction(this, 'Allowlist', {
         environment: {
-          SOURCE_WHITELIST: props.sourceWhitelist,
+          FROM_ALLOWLIST: props.fromAllowlist,
         },
-        logGroup: new logs.LogGroup(this, 'whitelistLogGroup', {
+        logGroup: new logs.LogGroup(this, 'AllowlistLogGroup', {
           retention: logs.RetentionDays.ONE_MONTH,
         }),
       });
 
       receiptRule.addAction(new actions.Lambda({
-        function: whitelistHandler,
+        function: allowlistHandler,
         invocationType: actions.LambdaInvocationType.REQUEST_RESPONSE,
       }));
     }

@@ -73,7 +73,7 @@
       "description": "Prepare assets",
       "steps": [
         {
-          "spawn": "bundle:email-receiver/whitelist.lambda"
+          "spawn": "bundle:email-receiver/allowlist.lambda"
         },
         {
           "spawn": "bundle:slack-app/provider.lambda"
@@ -98,18 +98,18 @@
         }
       ]
     },
-    "bundle:email-receiver/whitelist.lambda": {
-      "name": "bundle:email-receiver/whitelist.lambda",
-      "description": "Create a JavaScript bundle from src/email-receiver/whitelist.lambda.ts",
+    "bundle:email-receiver/allowlist.lambda": {
+      "name": "bundle:email-receiver/allowlist.lambda",
+      "description": "Create a JavaScript bundle from src/email-receiver/allowlist.lambda.ts",
       "steps": [
         {
           "execArgs": [
             "esbuild",
             "--bundle",
-            "src/email-receiver/whitelist.lambda.ts",
+            "src/email-receiver/allowlist.lambda.ts",
             "--target=node26",
             "--platform=node",
-            "--outfile=assets/email-receiver/whitelist.lambda/index.js",
+            "--outfile=assets/email-receiver/allowlist.lambda/index.js",
             "--packages=bundle",
             "--tsconfig=test/tsconfig.json",
             "--external:@aws-sdk/*"
@@ -117,18 +117,18 @@
         }
       ]
     },
-    "bundle:email-receiver/whitelist.lambda:watch": {
-      "name": "bundle:email-receiver/whitelist.lambda:watch",
-      "description": "Continuously update the JavaScript bundle from src/email-receiver/whitelist.lambda.ts",
+    "bundle:email-receiver/allowlist.lambda:watch": {
+      "name": "bundle:email-receiver/allowlist.lambda:watch",
+      "description": "Continuously update the JavaScript bundle from src/email-receiver/allowlist.lambda.ts",
       "steps": [
         {
           "execArgs": [
             "esbuild",
             "--bundle",
-            "src/email-receiver/whitelist.lambda.ts",
+            "src/email-receiver/allowlist.lambda.ts",
             "--target=node26",
             "--platform=node",
-            "--outfile=assets/email-receiver/whitelist.lambda/index.js",
+            "--outfile=assets/email-receiver/allowlist.lambda/index.js",
             "--packages=bundle",
             "--tsconfig=test/tsconfig.json",
             "--external:@aws-sdk/*",

@@ -10,6 +10,95 @@ exports[`EmailReceiver 1`] = `
     },
   },
   "Resources": {
+    "EmailReceiverAllowlistAllowSesBDBFBA64": {
+      "Properties": {
+        "Action": "lambda:InvokeFunction",
+        "FunctionName": {
+          "Fn::GetAtt": [
+            "EmailReceiverAllowlistDCF28DB3",
+            "Arn",
+          ],
+        },
+        "Principal": "ses.amazonaws.com",
+        "SourceAccount": {
+          "Ref": "AWS::AccountId",
+        },
+      },
+      "Type": "AWS::Lambda::Permission",
+    },
+    "EmailReceiverAllowlistDCF28DB3": {
+      "DependsOn": [
+        "EmailReceiverAllowlistServiceRole2FE44E18",
+      ],
+      "Properties": {
+        "Code": {
+          "S3Bucket": {
+            "Fn::Sub": "cdk-hnb659fds-assets-\${AWS::AccountId}-\${AWS::Region}",
+          },
+          "S3Key": "ede3943b4ca2e47f7f1787a4dac2b3acafb887130348804f2afb85b74da037ac.zip",
+        },
+        "Description": "src/email-receiver/allowlist.lambda.ts",
+        "Environment": {
+          "Variables": {
+            "AWS_NODEJS_CONNECTION_REUSE_ENABLED": "1",
+            "FROM_ALLOWLIST": "@amazon.com$",
+          },
+        },
+        "Handler": "index.handler",
+        "LoggingConfig": {
+          "LogGroup": {
+            "Ref": "EmailReceiverAllowlistLogGroupA45C4FB6",
+          },
+        },
+        "Role": {
+          "Fn::GetAtt": [
+            "EmailReceiverAllowlistServiceRole2FE44E18",
+            "Arn",
+          ],
+        },
+        "Runtime": "nodejs26.x",
+      },
+      "Type": "AWS::Lambda::Function",
+    },
+    "EmailReceiverAllowlistLogGroupA45C4FB6": {
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "RetentionInDays": 30,
+      },
+      "Type": "AWS::Logs::LogGroup",
+      "UpdateReplacePolicy": "Retain",
+    },
+    "EmailReceiverAllowlistServiceRole2FE44E18": {
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Statement": [
+            {
+              "Action": "sts:AssumeRole",
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com",
+              },
+            },
+          ],
+          "Version": "2012-10-17",
+        },
+        "ManagedPolicyArns": [
+          {
+            "Fn::Join": [
+              "",
+              [
+                "arn:",
+                {
+                  "Ref": "AWS::Partition",
+                },
+                ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole",
+              ],
+            ],
+          },
+        ],
+      },
+      "Type": "AWS::IAM::Role",
+    },
     "EmailReceiverBucketC6897915": {
       "DeletionPolicy": "Retain",
       "Properties": {
@@ -83,8 +172,8 @@ exports[`EmailReceiver 1`] = `
     },
     "EmailReceiverReceiptRule44F9F83D": {
       "DependsOn": [
+        "EmailReceiverAllowlistAllowSesBDBFBA64",
         "EmailReceiverBucketPolicyDCA90FAB",
-        "EmailReceiverwhitelistAllowSesAEC8E5FA",
       ],
       "Properties": {
         "Rule": {
@@ -93,7 +182,7 @@ exports[`EmailReceiver 1`] = `
               "LambdaAction": {
                 "FunctionArn": {
                   "Fn::GetAtt": [
-                    "EmailReceiverwhitelist484EFAE6",
+                    "EmailReceiverAllowlistDCF28DB3",
                     "Arn",
                   ],
                 },
@@ -122,95 +211,6 @@ exports[`EmailReceiver 1`] = `
     },
     "EmailReceiverTopic0009FDF2": {
       "Type": "AWS::SNS::Topic",
-    },
-    "EmailReceiverwhitelist484EFAE6": {
-      "DependsOn": [
-        "EmailReceiverwhitelistServiceRoleBF0A3250",
-      ],
-      "Properties": {
-        "Code": {
-          "S3Bucket": {
-            "Fn::Sub": "cdk-hnb659fds-assets-\${AWS::AccountId}-\${AWS::Region}",
-          },
-          "S3Key": "2f040bbe2b6a11136d43cd35c29e11397d9f27344f65b7324551fc77410a902e.zip",
-        },
-        "Description": "src/email-receiver/whitelist.lambda.ts",
-        "Environment": {
-          "Variables": {
-            "AWS_NODEJS_CONNECTION_REUSE_ENABLED": "1",
-            "SOURCE_WHITELIST": "@amazon.com$",
-          },
-        },
-        "Handler": "index.handler",
-        "LoggingConfig": {
-          "LogGroup": {
-            "Ref": "EmailReceiverwhitelistLogGroup20DF029D",
-          },
-        },
-        "Role": {
-          "Fn::GetAtt": [
-            "EmailReceiverwhitelistServiceRoleBF0A3250",
-            "Arn",
-          ],
-        },
-        "Runtime": "nodejs26.x",
-      },
-      "Type": "AWS::Lambda::Function",
-    },
-    "EmailReceiverwhitelistAllowSesAEC8E5FA": {
-      "Properties": {
-        "Action": "lambda:InvokeFunction",
-        "FunctionName": {
-          "Fn::GetAtt": [
-            "EmailReceiverwhitelist484EFAE6",
-            "Arn",
-          ],
-        },
-        "Principal": "ses.amazonaws.com",
-        "SourceAccount": {
-          "Ref": "AWS::AccountId",
-        },
-      },
-      "Type": "AWS::Lambda::Permission",
-    },
-    "EmailReceiverwhitelistLogGroup20DF029D": {
-      "DeletionPolicy": "Retain",
-      "Properties": {
-        "RetentionInDays": 30,
-      },
-      "Type": "AWS::Logs::LogGroup",
-      "UpdateReplacePolicy": "Retain",
-    },
-    "EmailReceiverwhitelistServiceRoleBF0A3250": {
-      "Properties": {
-        "AssumeRolePolicyDocument": {
-          "Statement": [
-            {
-              "Action": "sts:AssumeRole",
-              "Effect": "Allow",
-              "Principal": {
-                "Service": "lambda.amazonaws.com",
-              },
-            },
-          ],
-          "Version": "2012-10-17",
-        },
-        "ManagedPolicyArns": [
-          {
-            "Fn::Join": [
-              "",
-              [
-                "arn:",
-                {
-                  "Ref": "AWS::Partition",
-                },
-                ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole",
-              ],
-            ],
-          },
-        ],
-      },
-      "Type": "AWS::IAM::Role",
     },
     "Fn9270CBC0": {
       "DependsOn": [
