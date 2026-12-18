@@ -7,7 +7,7 @@ import * as actions from 'aws-cdk-lib/aws-ses-actions';
 import * as sns from 'aws-cdk-lib/aws-sns';
 import * as subscriptions from 'aws-cdk-lib/aws-sns-subscriptions';
 import { Construct } from 'constructs';
-import { WhitelistFunction } from './whitelist-function';
+import { AllowlistFunction } from './allowlist-function';
 
 /**
  * Properties for an EmailReceiver
@@ -99,17 +99,17 @@ export class EmailReceiver extends Construct {
 
     // Actions
     if (props.fromAllowlist) {
-      const whitelistHandler = new WhitelistFunction(this, 'whitelist', {
+      const allowlistHandler = new AllowlistFunction(this, 'Allowlist', {
         environment: {
           FROM_ALLOWLIST: props.fromAllowlist,
         },
-        logGroup: new logs.LogGroup(this, 'whitelistLogGroup', {
+        logGroup: new logs.LogGroup(this, 'AllowlistLogGroup', {
           retention: logs.RetentionDays.ONE_MONTH,
         }),
       });
 
       receiptRule.addAction(new actions.Lambda({
-        function: whitelistHandler,
+        function: allowlistHandler,
         invocationType: actions.LambdaInvocationType.REQUEST_RESPONSE,
       }));
     }

@@ -1,4 +1,4 @@
-import { handler } from '../../src/email-receiver/whitelist.lambda';
+import { handler } from '../../src/email-receiver/allowlist.lambda';
 
 const sesEvent: AWSLambda.SESEvent = {
   Records: [
@@ -52,8 +52,9 @@ const sesEvent: AWSLambda.SESEvent = {
   ],
 };
 
-function withMail(
-  mail: Partial<AWSLambda.SESMail>,
+function withFrom(
+  from: string,
+  dmarcDomain: string,
   receipt: Partial<AWSLambda.SESReceipt> = {},
 ): AWSLambda.SESEvent {
   const record = sesEvent.Records[0];
@@ -61,7 +62,17 @@ function withMail(
     Records: [{
       ...record,
       ses: {
-        mail: { ...record.ses.mail, ...mail },
+        mail: {
+          ...record.ses.mail,
+          headers: [
+            {
+              name: 'Authentication-Results',
+              value: `amazonses.com; spf=pass; dkim=pass header.i=@${dmarcDomain}; dmarc=pass header.from=${dmarcDomain};`,
+            },
+            { name: 'From', value: from },
+          ],
+          commonHeaders: { ...record.ses.mail.commonHeaders, from: [from] },
+        },
         receipt: { ...record.ses.receipt, ...receipt },
       },
     }],
@@ -71,10 +82,7 @@ function withMail(
 test('stops messages whose From does not match the allowlist', async () => {
   process.env.FROM_ALLOWLIST = '@constructs.com$';
 
-  const response = await handler(withMail({
-    source: 'hello@constructs.com',
-    commonHeaders: { ...sesEvent.Records[0].ses.mail.commonHeaders, from: ['Info <info@help.com>'] },
-  }));
+  const response = await handler(withFrom('Info <info@help.com>', 'help.com'));
 
   expect(response).toEqual({ disposition: 'STOP_RULE' });
 });
@@ -82,20 +90,23 @@ test('stops messages whose From does not match the allowlist', async () => {
 test('processes messages whose From matches the allowlist', async () => {
   process.env.FROM_ALLOWLIST = '@constructs.com$';
 
-  const response = await handler(withMail({
-    commonHeaders: { ...sesEvent.Records[0].ses.mail.commonHeaders, from: ['"Hello" <hello@constructs.com>'] },
-  }));
+  const response = await handler(withFrom('"Hello" <hello@constructs.com>', 'constructs.com'));
 
   expect(response).toEqual({ disposition: 'CONTINUE' });
+});
+
+test('stops messages whose From is not in the domain that passed DMARC', async () => {
+  process.env.FROM_ALLOWLIST = '@constructs.com$';
+
+  const response = await handler(withFrom('me@evil.com <hello@constructs.com>', 'evil.com'));
+
+  expect(response).toEqual({ disposition: 'STOP_RULE' });
 });
 
 test('stops messages that do not pass DMARC', async () => {
   process.env.FROM_ALLOWLIST = '@constructs.com$';
 
-  const response = await handler(withMail(
-    { commonHeaders: { ...sesEvent.Records[0].ses.mail.commonHeaders, from: ['hello@constructs.com'] } },
-    { dmarcVerdict: { status: 'GRAY' } },
-  ));
+  const response = await handler(withFrom('hello@constructs.com', 'constructs.com', { dmarcVerdict: { status: 'GRAY' } }));
 
   expect(response).toEqual({ disposition: 'STOP_RULE' });
 });

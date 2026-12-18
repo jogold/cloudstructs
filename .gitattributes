@@ -21,7 +21,7 @@
 /package-lock.json linguist-generated
 /package.json linguist-generated
 /projenrc/tsconfig.json linguist-generated linguist-language=JSON-with-Comments
-/src/email-receiver/whitelist-function.ts linguist-generated
+/src/email-receiver/allowlist-function.ts linguist-generated
 /src/slack-app/provider-function.ts linguist-generated
 /src/slack-events/events-function.ts linguist-generated
 /src/slack-textract/detect-function.ts linguist-generated
