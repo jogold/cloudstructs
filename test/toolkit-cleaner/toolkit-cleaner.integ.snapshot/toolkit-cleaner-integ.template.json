@@ -154,7 +154,7 @@
      "S3Bucket": {
       "Fn::Sub": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}"
      },
-     "S3Key": "585b759115a2d6a70a76c05ef7514f10b4d1dbddbcb03772937abcf82594fba6.zip"
+     "S3Key": "ead65fc9ea3f416d1fd0e280c4853053cf49ed76b5add8a8fcb91f90d1059460.zip"
     },
     "Description": "src/toolkit-cleaner/clean.lambda.ts",
     "DurableConfig": {
