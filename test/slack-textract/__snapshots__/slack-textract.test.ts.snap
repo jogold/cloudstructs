@@ -268,7 +268,7 @@ exports[`SlackEvents 1`] = `
           "S3Bucket": {
             "Fn::Sub": "cdk-hnb659fds-assets-\${AWS::AccountId}-\${AWS::Region}",
           },
-          "S3Key": "4420aad63861a8d0a575ac76f0e18a462fc7e7d5a10595c842301691ec06e873.zip",
+          "S3Key": "c38654940b888d5b05541ed7ac17cb1e143b2a847c760c47b94a9de09a208971.zip",
         },
         "Description": "src/slack-textract/detect.lambda.ts",
         "Environment": {
